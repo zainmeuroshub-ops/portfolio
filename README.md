@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zain Mehmood — 3D Developer Portfolio
 
-## Getting Started
+An interactive 3D portfolio built with Next.js 15, React 19, TypeScript, Three.js / React Three Fiber, GSAP, Framer Motion, Lenis and Tailwind CSS v4.
 
-First, run the development server:
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the keys you want
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before you deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Add your CV** to `public/resume/Zain_Mehmood_Full_Stack_Developer_CV.pdf`.
+   The page checks the real file and shows its size. If the file is missing, every "Download CV" button scrolls to the CV section, which shows a "being updated" notice instead of a broken link. The home page is static, so **rebuild after adding or replacing the PDF**.
+2. **Check your links** in `src/lib/data.ts` → `profile.github` and `profile.linkedin`.
+3. **Set `NEXT_PUBLIC_SITE_URL`** to your real domain (used for canonical URLs, Open Graph, the sitemap and robots.txt).
+4. **Contact form:** create a [Resend](https://resend.com) API key and set `RESEND_API_KEY`. To send from your own address, verify a domain in Resend and set `CONTACT_FROM_EMAIL`. Without a key, the form shows a clear error and offers a pre-filled `mailto:` link.
+5. **AI assistant (optional):** set `ANTHROPIC_API_KEY` to answer with Claude (`claude-opus-5-5`, low effort, cached system prompt). Without a key, or if the API fails, the assistant answers from a built-in keyword knowledge base. Either way, answers are grounded only in `src/lib/data.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+All content lives in **`src/lib/data.ts`**: profile, stats, skills, experience, projects, AI Lab entries and services. The UI, SEO metadata, JSON-LD, CV preview and the AI assistant's knowledge all read from that file, so a single edit updates everything.
 
-To learn more about Next.js, take a look at the following resources:
+- Project `demoUrl` and `repoUrl` are optional. **Live Demo** and **GitHub** buttons appear only when one is set.
+- AI Lab entries have a `status` of `"Live on this site"`, `"In Exploration"` or `"Concept"`, and each is labelled in the UI.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/
+    layout.tsx            fonts, SEO metadata, JSON-LD, no-flash theme script
+    page.tsx              section composition; checks the CV file on the server
+    api/contact/          validation, honeypot + timing trap, rate limit, same-origin check, Resend
+    api/assistant/        Claude via @anthropic-ai/sdk (server only), rate limit, fallback answers
+    opengraph-image.tsx   generated social card
+    sitemap.ts, robots.ts
+  components/
+    providers/            Lenis ↔ GSAP ScrollTrigger sync, theme, reduced motion, scroll lock
+    three/                HeroScene (procedural developer, robot, holo panels), BrainScene, textures
+    sections/             Hero, About, Skills, Experience, Projects, AILab, Services, CVPanel, Contact
+    layout/               Navbar, Footer, backdrop, cursor glow, scroll progress
+    ui/                   Magnetic buttons, TiltCard, Reveal, Counter, Modal, brand icons
+    assistant/            floating chat widget
+  lib/                    data, knowledge base, validation, rate limiter, hooks
+```
 
-## Deploy on Vercel
+## Performance and accessibility
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- three.js is code-split (`next/dynamic`, `ssr: false`). The hero shows a server-rendered SVG poster until the first WebGL frame, then crossfades. The AI Lab scene mounts only when it approaches the viewport.
+- All 3D is procedural (primitives and canvas textures), so there are no model or texture downloads. DPR is capped and drops automatically when `PerformanceMonitor` sees frame-rate decline. Render loops pause when a scene is off screen.
+- On mobile and touch devices: fewer particles, fewer panels and symbols, no contact shadows, lower DPR, no antialiasing, and no tilt or magnetic effects.
+- If WebGL is unavailable, the poster stays as a still preview.
+- `prefers-reduced-motion` disables Lenis, the GSAP timelines and the Framer Motion transforms, and renders the 3D scenes as a single still frame.
+- Semantic landmarks, a skip link, labelled controls, `aria-expanded` and `aria-current`, a focus-trapped modal, keyboard-operable timeline, tabs and widget, and visible focus rings.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- The rate limiter is in memory. On serverless hosts each instance keeps its own counts; switch to Redis or Upstash if you need strict global limits.
+- The API keys are read only in server routes and never reach the browser bundle.
