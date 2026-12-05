@@ -67,7 +67,7 @@ export function Experience() {
   );
 
   return (
-    <section ref={root} id="experience" aria-labelledby="experience-title" className="relative py-20 md:py-24">
+    <section ref={root} id="experience" aria-labelledby="experience-title" className="relative py-14 md:py-16">
       <div className="container-x">
         <SectionHeading
           id="experience-title"

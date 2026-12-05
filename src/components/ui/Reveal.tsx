@@ -51,7 +51,7 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <div className={cn("mb-10 max-w-2xl md:mb-12", align === "center" && "mx-auto text-center")}>
+    <div className={cn("mb-8 max-w-2xl md:mb-10", align === "center" && "mx-auto text-center")}>
       <Reveal>
         <p className={cn("mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-cyan", align === "center" && "justify-center")}>
           <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-cyan" />

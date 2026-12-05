@@ -105,7 +105,7 @@ export function Contact() {
   const sending = status.kind === "sending";
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative py-20 md:py-24">
+    <section id="contact" aria-labelledby="contact-title" className="relative py-14 md:py-16">
       <div className="container-x">
         <SectionHeading
           id="contact-title"

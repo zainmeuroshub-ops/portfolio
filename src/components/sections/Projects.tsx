@@ -331,7 +331,7 @@ export function Projects() {
   const visible = useMemo(() => (filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter))), [filter]);
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative py-20 md:py-24">
+    <section id="projects" aria-labelledby="projects-title" className="relative py-14 md:py-16">
       <div className="container-x">
         <SectionHeading
           id="projects-title"

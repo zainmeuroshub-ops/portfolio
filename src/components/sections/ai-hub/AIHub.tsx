@@ -50,7 +50,7 @@ export function AIHub() {
   };
 
   return (
-    <section id="ai-hub" aria-labelledby="ai-hub-title" className="relative py-20 md:py-24">
+    <section id="ai-hub" aria-labelledby="ai-hub-title" className="relative py-14 md:py-16">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-24 mx-auto h-72 max-w-3xl rounded-full bg-purple/10 blur-[110px]" />
       <div className="container-x relative">
         <SectionHeading

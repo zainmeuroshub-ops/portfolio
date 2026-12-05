@@ -89,7 +89,7 @@ function HUD() {
 
 export function AILab() {
   return (
-    <section id="ai-lab" aria-labelledby="ai-lab-title" className="relative overflow-hidden py-20 md:py-24">
+    <section id="ai-lab" aria-labelledby="ai-lab-title" className="relative overflow-hidden py-14 md:py-16">
       <div aria-hidden className="absolute inset-x-0 top-1/3 -z-10 h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.14),transparent_65%)]" />
       <div className="container-x">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">

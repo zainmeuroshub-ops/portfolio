@@ -71,7 +71,7 @@ function ProfileVisual() {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-20 md:py-24">
+    <section id="about" aria-labelledby="about-title" className="relative py-14 md:py-16">
       <div className="container-x">
         <SectionHeading id="about-title" eyebrow="About me" title="I build software that" highlight="holds up in production." />
 

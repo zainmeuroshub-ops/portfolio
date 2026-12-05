@@ -77,7 +77,7 @@ export function Skills() {
   const visible = useMemo(() => (filter === "All" ? skills : skills.filter((s) => s.category === filter)), [filter]);
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="relative py-20 md:py-24">
+    <section id="skills" aria-labelledby="skills-title" className="relative py-14 md:py-16">
       <div className="container-x">
         <SectionHeading
           id="skills-title"

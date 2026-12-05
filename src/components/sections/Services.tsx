@@ -29,7 +29,7 @@ function Icon3D({ name, tint }: { name: keyof typeof icons; tint: string }) {
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="relative py-20 md:py-24">
+    <section id="services" aria-labelledby="services-title" className="relative py-14 md:py-16">
       <div className="container-x">
         <SectionHeading
           id="services-title"

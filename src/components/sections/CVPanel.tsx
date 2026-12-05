@@ -70,7 +70,7 @@ export function CVPanel({ size }: { size: string | null }) {
   };
 
   return (
-    <section id="cv" aria-labelledby="cv-title" className="relative py-20 md:py-24">
+    <section id="cv" aria-labelledby="cv-title" className="relative py-14 md:py-16">
       <div className="container-x">
         <div className="glass gradient-border relative overflow-hidden rounded-[28px] p-6 sm:p-10 lg:p-14">
           <div aria-hidden className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-purple/25 blur-[90px]" />
